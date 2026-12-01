@@ -3,7 +3,14 @@
   "name": "Dev container host",
   "description": "Start, stop and rebuild a dev container and its in-container Paseo daemon.",
   "icon": "assets/icon.png",
-  "media": [],
+  "media": [
+    "assets/screenshots/01-overview.png",
+    "assets/screenshots/02-sidebar.png",
+    "assets/screenshots/03-badges.png",
+    "assets/screenshots/04-build.png",
+    "assets/screenshots/05-paseo-in-containers.png",
+    "assets/screenshots/06-worktrees.png"
+  ],
   "requirements": {
     "paseo": ">=0.16.1"
   }
