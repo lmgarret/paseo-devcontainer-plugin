@@ -16,7 +16,7 @@ See [OVERVIEW.md](OVERVIEW.md) for what it does and how it behaves.
 Install it on the daemon of the machine that runs Docker, not on a daemon inside a container:
 
 ```bash
-paseo plugin add git:lmgarret/paseo-devcontainer-plugin
+paseo plugin install npm:@lmgarret/paseo-devcontainer-plugin
 ```
 
 ## Development

@@ -78,12 +78,37 @@ jobs:
             exit 1
           fi
           echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          # npm trusted publishing needs npm 11.5.1+, which ships with Node 24.
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Publish to npm
+        # Trusted publishing: npm exchanges this job's OIDC token, so no npm token
+        # is stored. --provenance attests the source commit and workflow, which lets
+        # the Paseo registry pin the exact commit. Tags are the
+        # version; package.json keeps 0.0.0. Skipped when the version is already on
+        # npm, so a rerun after a failed release step does not fail here.
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          NAME=$(node -p 'require("./package.json").name')
+          if npm view "${NAME}@${VERSION}" version >/dev/null 2>&1; then
+            echo "${NAME}@${VERSION} is already on npm"
+            exit 0
+          fi
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          npm publish --provenance --ignore-scripts
 
       - name: Compose release notes
         env:
           TAG: ${{ steps.version.outputs.tag }}
           FILES: ${{ steps.changelog.outputs.changelog_files }}
         run: |
+          NPM_NAME=$(node -p 'require("./package.json").name')
           # The changelog is LLM output: copy it from its file, never through an expression.
           CHANGELOG_FILE=$(jq -r '.default.en // empty' <<< "${FILES:-null}")
           PREVIOUS_TAG=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^ 2>/dev/null || git rev-list --max-parents=0 HEAD)
@@ -97,7 +122,7 @@ jobs:
             echo "### Install"
             echo
             echo '```bash'
-            echo "paseo plugin add git:${GITHUB_REPOSITORY} --ref ${TAG}"
+            echo "paseo plugin install npm:${NPM_NAME}@${TAG#v}"
             echo '```'
             echo
             echo "<details><summary>Full commit log</summary>"
