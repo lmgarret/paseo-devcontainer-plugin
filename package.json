@@ -1,20 +1,34 @@
 {
-  "name": "paseo-devcontainer-plugin",
-  "private": true,
+  "name": "@lmgarret/paseo-devcontainer-plugin",
+  "description": "Start, stop and rebuild dev containers and their in-container Paseo daemon from Paseo.",
+  "license": "MIT",
+  "author": "LM. Garret",
+  "keywords": [
+    "paseo",
+    "paseo-plugin",
+    "devcontainer"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lmgarret/paseo-devcontainer-plugin.git"
+  },
+  "homepage": "https://github.com/lmgarret/paseo-devcontainer-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/lmgarret/paseo-devcontainer-plugin/issues"
+  },
   "files": [
     "paseo-plugin.json",
     "OVERVIEW.md",
     "OVERVIEW.*.md",
-    "assets/icon.png",
-    "index.client.ts",
+    "README.md",
+    "LICENSE",
+    "assets/",
+    "docs/",
     "index.client.tsx",
     "index.server.ts",
-    "index.server.tsx",
     "client/",
     "server/",
-    "shared/",
-    "assets/",
-    "docs/"
+    "shared/"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit"
@@ -29,16 +43,8 @@
     "typescript": "^7.0.2",
     "zod": "^4.4.3"
   },
-  "description": "Start, stop and rebuild dev containers and their in-container Paseo daemon from Paseo.",
-  "license": "MIT",
-  "author": "LM. Garret",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/lmgarret/paseo-devcontainer-plugin.git"
-  },
-  "keywords": [
-    "paseo",
-    "paseo-plugin",
-    "devcontainer"
-  ]
+  "version": "0.0.0",
+  "publishConfig": {
+    "access": "public"
+  }
 }
